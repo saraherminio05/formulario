@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário com Envio de E-mail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 40px;
+    }
+
+    form {
+      max-width: 450px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .msg {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Validação e Envio de Formulário</h2>
+  
+  <form id="formEmail">
+    <label>Nome:</label>
+    <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+    <label>E-mail:</label>
+    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+
+    <label>Mensagem:</label>
+    <textarea id="mensagem" placeholder="Digite sua mensagem" required></textarea>
+
+    <button type="submit">Enviar</button>
+
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <!-- Importando a biblioteca EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    // Inicializa EmailJS com seu userID (copie do painel do site)
+    (function(){
+      emailjs.init("D_hpIK3yo_DeGUx_d");
+    })();
+
+    document.getElementById("formEmail").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      // Captura dos campos
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+      const msg = document.getElementById("msg");
+
+      // Validação básica
+      if(nome === "" || email === "" || mensagem === ""){
+        msg.textContent = "⚠️ Preencha todos os campos!";
+        msg.style.color = "red";
+        return;
+      }
+
+      // Envio via EmailJS
+      const params = {
+        nome: nome,
+        email: email,
+        mensagem: mensagem
+      };
+
+      emailjs.send("service_xhej9oe", "template_izb30yw", params)
+        .then(() => {
+          msg.textContent = "✅ Mensagem enviada com sucesso!";
+          msg.style.color = "green";
+          document.getElementById("formEmail").reset();
+        })
+        .catch((error) => {
+          msg.textContent = "❌ Erro ao enviar: " + JSON.stringify(error);
+          msg.style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>
